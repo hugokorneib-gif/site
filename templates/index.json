@@ -3,6 +3,7 @@
     "hero": {
       "type": "hero-banner",
       "settings": {
+        "image": "shopify://shop_images/08-luramart-13_284fb182-0b43-400c-acf8-b4bb78f8809f.jpg",
         "heading": "Refresh Your Home\n& Lifestyle,\nLive Better Daily",
         "subheading": "Curated Home & Daily Goods |\nPremium Picks for Modern Life",
         "button_label": "SHOP NOW",
@@ -34,11 +35,12 @@
         "style": "brand",
         "layout": "left",
         "valign": "top",
+        "image": "shopify://shop_images/09-luramart-15_6d2cc6c2-0eb5-4aca-bf18-f8c659252f04.jpg",
         "image_ratio": "adapt",
         "image_tone": "warm",
         "placeholder_label": "Add a brand lifestyle image",
         "heading": "About the Brand",
-        "text": "<p>Pure. Thoughtful. Made for everyday living.</p><p>Use this space to tell your brand story: what you make, how it is crafted, and why customers should choose you. Replace this placeholder text with your own words in the theme editor.</p><p>Quality you can trust, every single day.</p>",
+        "text": "<p>Welcome to Ma boutique — a small shop built on a simple idea: clever home essentials that make everyday life easier, safer and more comfortable.</p><p>We are starting with one product we truly believe in: a rechargeable motion-sensor night light that softly lights your path when you need it, and saves energy when you don't. More thoughtfully selected home picks are on the way.</p>",
         "button_label": "Go shopping",
         "button_link": "shopify://collections/all"
       }
@@ -46,12 +48,12 @@
     "collections": {
       "type": "featured-collections",
       "settings": {
-        "heading": "Featured Products"
+        "heading": "Shop by Room"
       },
       "blocks": {
-        "coll_1": { "type": "collection", "settings": { "title": "Home & Living", "tone": "sage" } },
-        "coll_2": { "type": "collection", "settings": { "title": "Everyday Essentials", "tone": "sand" } },
-        "coll_3": { "type": "collection", "settings": { "title": "New Arrivals", "tone": "lavender" } }
+        "coll_1": { "type": "collection", "settings": { "image": "shopify://shop_images/10-luramart-16_391687c1-9448-40aa-af58-615f6c656ca1.jpg", "title": "Bedroom & Nightstand", "tone": "sage" } },
+        "coll_2": { "type": "collection", "settings": { "image": "shopify://shop_images/08-luramart-13_284fb182-0b43-400c-acf8-b4bb78f8809f.jpg", "title": "Hallway & Stairs", "tone": "sand" } },
+        "coll_3": { "type": "collection", "settings": { "image": "shopify://shop_images/07-luramart-14_2d5140f6-eba5-455b-9c03-8083bb7494a6.jpg", "title": "Closets & Storage", "tone": "lavender" } }
       },
       "block_order": ["coll_1", "coll_2", "coll_3"]
     },
@@ -78,6 +80,7 @@
         "slide_1": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/07-luramart-14_2d5140f6-eba5-455b-9c03-8083bb7494a6.jpg",
             "tone": "sage",
             "heading": "Comfort at Home. Style Everywhere.",
             "subheading": "EFFORTLESS STYLE, MADE FOR EVERY DAY.",
@@ -88,6 +91,7 @@
         "slide_2": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/10-luramart-16_391687c1-9448-40aa-af58-615f6c656ca1.jpg",
             "tone": "warm",
             "heading": "Everyday Essentials, Thoughtfully Selected.",
             "subheading": "SIMPLE UPGRADES FOR EVERY ROOM.",
@@ -98,6 +102,7 @@
         "slide_3": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/09-luramart-15_6d2cc6c2-0eb5-4aca-bf18-f8c659252f04.jpg",
             "tone": "lavender",
             "heading": "Make Room for What You Love.",
             "subheading": "NEW FAVORITES, READY WHEN YOU ARE.",
