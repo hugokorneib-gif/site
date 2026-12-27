@@ -109,7 +109,9 @@
               <label class="cart-drawer__note-label" for="CartDrawerNote">{{ 'cart.general.note' | t }}</label>
               <textarea id="CartDrawerNote" class="cart-drawer__note" rows="2" placeholder="{{ 'cart.general.note_placeholder' | t }}" data-cart-note></textarea>
             {%- endif -%}
-            <a href="/checkout" class="btn btn--full cart-drawer__checkout">{{ 'cart.general.checkout' | t }}</a>
+            <form action="{{ routes.cart_url }}" method="post" novalidate>
+              <button type="submit" name="checkout" class="btn btn--full cart-drawer__checkout">{{ 'cart.general.checkout' | t }}</button>
+            </form>
             <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart">{{ 'cart.general.view_cart' | t }}</a>
           </footer>
         </aside>
