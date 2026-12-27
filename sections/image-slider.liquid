@@ -1,0 +1,145 @@
+{%- assign autoplay_seconds = section.settings.autoplay_interval | default: 5 -%}
+<div class="image-slider-section">
+  <div class="page-width page-width--wide">
+    <div class="slider" data-slider data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ autoplay_seconds | times: 1000 }}">
+      <div class="slider__track" data-slider-track>
+        {%- for block in section.blocks -%}
+          <div class="slider__slide" data-slider-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ section.blocks.size }}" {{ block.shopify_attributes }}>
+            <div class="slider__media" aria-hidden="true">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 2400 | image_tag:
+                  loading: 'lazy',
+                  widths: '750, 1100, 1500, 1800, 2200, 2400',
+                  sizes: '100vw',
+                  class: 'slider__image',
+                  alt: ''
+                }}
+              {%- else -%}
+                {% render 'media-placeholder', label: '', tone: block.settings.tone, class: 'slider__placeholder' %}
+              {%- endif -%}
+            </div>
+            <div class="slider__content">
+              {%- if block.settings.heading != blank -%}
+                <h2 class="slider__heading">{{ block.settings.heading | escape }}</h2>
+              {%- endif -%}
+              {%- if block.settings.subheading != blank -%}
+                <p class="slider__subheading">{{ block.settings.subheading | escape }}</p>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <a class="btn btn--slider" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.blocks.size > 1 -%}
+        <button type="button" class="slider__arrow slider__arrow--prev" data-slider-prev aria-label="{{ 'general.slider.previous' | t | default: 'Previous slide' }}">
+          {% render 'icon', name: 'chevron-left' %}
+        </button>
+        <button type="button" class="slider__arrow slider__arrow--next" data-slider-next aria-label="{{ 'general.slider.next' | t | default: 'Next slide' }}">
+          {% render 'icon', name: 'chevron-right' %}
+        </button>
+        {%- if section.settings.show_dots -%}
+          <div class="slider__dots" data-slider-dots role="tablist" aria-label="{{ 'general.slider.pagination' | t | default: 'Slides' }}">
+            {%- for block in section.blocks -%}
+              <button type="button" class="slider__dot{% if forloop.first %} is-active{% endif %}" data-slider-dot="{{ forloop.index0 }}" aria-label="{{ 'general.slider.go_to' | t: number: forloop.index | default: 'Go to slide' }}"></button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image slider",
+  "tag": "section",
+  "class": "section-image-slider",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "autoplay_interval",
+      "label": "Seconds between slides",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dots",
+      "label": "Show pagination dots",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image",
+          "info": "Wide lifestyle image, at least 2000px wide recommended."
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Placeholder color",
+          "options": [
+            { "value": "warm", "label": "Warm beige" },
+            { "value": "sand", "label": "Sand" },
+            { "value": "sage", "label": "Sage" },
+            { "value": "blush", "label": "Blush" },
+            { "value": "lavender", "label": "Lavender" },
+            { "value": "slate", "label": "Slate" }
+          ],
+          "default": "sage"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Comfort at Home. Style Everywhere."
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "Subheading",
+          "default": "EFFORTLESS STYLE, MADE FOR EVERY DAY."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image slider",
+      "blocks": [
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,133 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+{%- if settings.sticky_header -%}
+  <style>#shopify-section-{{ section.id }} { position: sticky; top: 0; z-index: 60; }</style>
+{%- endif -%}
+
+<header class="site-header{% unless settings.sticky_header %} site-header--static{% endunless %}" data-site-header>
+  <div class="page-width site-header__inner">
+    <button type="button" class="icon-button site-header__menu-toggle" data-menu-open aria-controls="MobileMenu" aria-expanded="false" aria-label="{{ 'general.menu' | t | default: 'Menu' }}">
+      {% render 'icon', name: 'hamburger' %}
+    </button>
+
+    <nav class="site-header__nav" aria-label="{{ 'general.primary_navigation' | t | default: 'Primary navigation' }}">
+      <ul class="site-header__menu" role="list">
+        {%- for link in menu.links -%}
+          {%- assign is_active = false -%}
+          {%- if link.current or link.child_current -%}
+            {%- assign is_active = true -%}
+          {%- endif -%}
+          <li class="site-header__menu-item{% if link.links != blank %} has-dropdown{% endif %}">
+            <a href="{{ link.url }}" class="site-header__link{% if is_active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+              {{ link.title | escape }}
+            </a>
+            {%- if link.links != blank -%}
+              <div class="site-header__dropdown">
+                <ul role="list">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}" class="site-header__dropdown-link{% if child.current %} is-active{% endif %}">{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" class="site-header__logo-link" aria-label="{{ shop.name | escape }} – {{ 'general.home' | t | default: 'Home' }}">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 600 | image_tag: loading: 'eager', class: 'site-header__logo-image', alt: shop.name, widths: '200, 300, 400, 600', sizes: '(min-width: 750px) 200px, 140px' }}
+        {%- else -%}
+          <span class="site-header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="site-header__actions">
+      {%- if section.settings.show_search -%}
+        <button type="button" class="icon-button" data-search-open aria-label="{{ 'general.search.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </button>
+      {%- endif -%}
+      {%- if section.settings.show_account -%}
+        <a href="{{ routes.account_url }}" class="icon-button site-header__account" aria-label="{{ 'customer.login.title' | t }}">
+          {% render 'icon', name: 'account' %}
+        </a>
+      {%- endif -%}
+      <button type="button" class="icon-button site-header__cart-button" data-cart-open aria-label="{{ 'cart.general.title' | t }}: {{ cart.item_count }}">
+        {% render 'icon', name: 'bag' %}
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="MobileMenu" data-menu-drawer aria-hidden="true">
+  <div class="mobile-menu__overlay" data-menu-close></div>
+  <aside class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t | default: 'Menu' }}">
+    <header class="mobile-menu__header">
+      <a href="{{ routes.root_url }}" class="mobile-menu__logo">{{ shop.name }}</a>
+      <button type="button" class="icon-button" data-menu-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </header>
+    <nav class="mobile-menu__nav" aria-label="{{ 'general.primary_navigation' | t | default: 'Primary navigation' }}">
+      <ul role="list">
+        {%- for link in menu.links -%}
+          <li>
+            <a href="{{ link.url }}" class="mobile-menu__link{% if link.current %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- if link.links != blank -%}
+              <ul class="mobile-menu__sublist" role="list">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}" class="mobile-menu__sublink">{{ child.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <footer class="mobile-menu__footer">
+      {%- if section.settings.show_account -%}
+        <a href="{{ routes.account_url }}" class="mobile-menu__secondary-link">{% render 'icon', name: 'account' %} {{ 'customer.login.title' | t }}</a>
+      {%- endif -%}
+      {%- if section.settings.show_search -%}
+        <button type="button" class="mobile-menu__secondary-link" data-search-open>{% render 'icon', name: 'search' %} {{ 'general.search.search' | t }}</button>
+      {%- endif -%}
+    </footer>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image",
+      "info": "Leave empty to use your store name as a serif wordmark."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

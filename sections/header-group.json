@@ -1,0 +1,24 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "message": "Free shipping on orders over $49.99",
+        "link": "",
+        "show_icon": true
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": "",
+        "menu": "main-menu",
+        "show_search": true,
+        "show_account": true
+      }
+    }
+  },
+  "order": ["announcement", "header"]
+}

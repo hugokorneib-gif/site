@@ -1,0 +1,149 @@
+<div class="cart-page page-width" data-cart-page>
+  <h1 class="cart-page__title">{{ 'cart.general.title' | t }}</h1>
+
+  {%- if cart.empty? -%}
+    <div class="cart-empty">
+      <p class="cart-empty__heading">{{ 'cart.general.empty' | t }}</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+      {%- if shop.customer_accounts_enabled and customer == nil -%}
+        <div class="cart-empty__account">
+          <h2>{{ 'cart.general.have_account' | t | default: 'Have an account?' }}</h2>
+          <p>{{ 'cart.general.login_to_checkout' | t | default: 'Log in to check out faster.' | link_to: routes.account_login_url }}</p>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="cart-layout">
+      <div class="cart-layout__items">
+        <div class="cart-items__head" aria-hidden="true">
+          <span>{{ 'cart.general.product' | t | default: 'Product' }}</span>
+          <span>{{ 'cart.general.quantity' | t }}</span>
+          <span>{{ 'cart.general.total' | t }}</span>
+        </div>
+
+        {%- for item in cart.items -%}
+          <div class="cart-item" data-cart-item data-line="{{ forloop.index }}">
+            <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 225, 300', sizes: '110px', class: 'cart-item__image', alt: item.image.alt | default: item.product.title }}
+              {%- else -%}
+                {% render 'media-placeholder', label: '', tone: 'lavender', class: 'cart-item__placeholder' %}
+              {%- endif -%}
+            </a>
+
+            <div class="cart-item__details">
+              <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {%- if item.original_price != item.final_price -%}
+                <div class="cart-item__prices">
+                  <span class="cart-item__price">{{ item.final_price | money }}</span>
+                  <s class="cart-item__compare">{{ item.original_price | money }}</s>
+                </div>
+              {%- endif -%}
+              {%- unless item.product.has_only_default_variant -%}
+                <p class="cart-item__variant">{{ item.variant.options | join: ' / ' | escape }}</p>
+              {%- endunless -%}
+              {%- if item.selling_plan_allocation -%}
+                <p class="cart-item__variant">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+              {%- endif -%}
+              {%- assign property_size = item.properties | size -%}
+              {%- if property_size > 0 -%}
+                <dl class="cart-item__properties">
+                  {%- for p in item.properties -%}
+                    {%- assign first_character = p.first | slice: 0 -%}
+                    {%- if p.last != blank and first_character != '_' -%}
+                      <div class="cart-item__property">
+                        <dt>{{ p.first | escape }}:</dt>
+                        <dd>{{ p.last | escape }}</dd>
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </dl>
+              {%- endif -%}
+              {%- if item.line_level_discount_allocations.size > 0 -%}
+                <ul class="cart-item__discounts" role="list">
+                  {%- for discount in item.line_level_discount_allocations -%}
+                    <li>{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+              <div class="cart-item__unit-price">
+                <span class="cart-item__price">{{ item.final_price | money }}</span>
+                {%- if item.quantity > 1 -%}
+                  <span class="cart-item__each">{{ item.final_price | money }} {{ 'cart.general.each' | t | default: 'each' }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <div class="cart-item__quantity">
+              <div class="quantity" data-quantity>
+                <button type="button" class="quantity__button" data-cart-qty-change="-1" data-line="{{ forloop.index }}" aria-label="{{ 'cart.general.decrease' | t | default: 'Decrease quantity' }}">
+                  {% render 'icon', name: 'minus' %}
+                </button>
+                <input class="quantity__input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" data-cart-qty-input data-line="{{ forloop.index }}" aria-label="{{ 'cart.general.quantity' | t }}">
+                <button type="button" class="quantity__button" data-cart-qty-change="1" data-line="{{ forloop.index }}" aria-label="{{ 'cart.general.increase' | t | default: 'Increase quantity' }}">
+                  {% render 'icon', name: 'plus' %}
+                </button>
+              </div>
+              <button type="button" class="cart-item__remove" data-cart-qty-change="remove" data-line="{{ forloop.index }}">
+                {% render 'icon', name: 'trash' %}
+                <span>{{ 'cart.general.remove' | t }}</span>
+              </button>
+            </div>
+
+            <div class="cart-item__total">
+              {{ item.final_line_price | money }}
+            </div>
+          </div>
+        {%- endfor -%}
+
+        {%- if settings.cart_note -%}
+          <div class="cart-note">
+            <label class="cart-note__label" for="CartNote">{{ 'cart.general.note' | t }}</label>
+            <textarea id="CartNote" class="cart-note__input" name="note" rows="3" placeholder="{{ 'cart.general.note_placeholder' | t }}" data-cart-note>{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <aside class="cart-summary">
+        <h2 class="cart-summary__title">{{ 'cart.general.summary' | t | default: 'Order summary' }}</h2>
+        <div class="cart-summary__row">
+          <span>{{ 'cart.general.subtotal' | t }}</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </div>
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="cart-summary__discounts" role="list">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <li><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <p class="cart-summary__taxes">{{ 'cart.general.taxes_shipping' | t }}</p>
+        <form action="{{ routes.cart_url }}" method="post" novalidate>
+          <button type="submit" name="checkout" class="btn btn--full cart-summary__checkout">{{ 'cart.general.checkout' | t }}</button>
+        </form>
+        <a class="cart-summary__continue" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+        {%- if shop.enabled_payment_types.size > 0 -%}
+          <ul class="cart-summary__payments" role="list">
+            {%- for type in shop.enabled_payment_types limit: 10 -%}
+              <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if shop.customer_accounts_enabled and customer == nil -%}
+          <div class="cart-summary__account">
+            <p>{{ 'cart.general.login_to_checkout' | t | default: 'Log in to check out faster.' | link_to: routes.account_login_url }}</p>
+          </div>
+        {%- endif -%}
+      </aside>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "section-main-cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+<div class="customer-page page-width">
+  <div class="account">
+    <div class="account__header">
+      <h1 class="account__title">{{ 'customer.account.title' | t }}</h1>
+      <a class="btn btn--outline btn--small" href="{{ routes.account_logout_url }}">{{ 'customer.account.logout' | t }}</a>
+    </div>
+
+    <div class="account__layout">
+      <section class="account__orders">
+        <h2 class="account__subtitle">{{ 'customer.account.orders' | t }}</h2>
+        {%- paginate customer.orders by 12 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="table-wrap">
+              <table class="account-table">
+                <thead>
+                  <tr>
+                    <th>{{ 'customer.account.order' | t }}</th>
+                    <th>{{ 'customer.account.date' | t }}</th>
+                    <th>{{ 'customer.account.payment' | t }}</th>
+                    <th>{{ 'customer.account.fulfillment' | t }}</th>
+                    <th class="account-table__num">{{ 'customer.account.total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td><a href="{{ order.customer_url }}">{{ order.name }}</a></td>
+                      <td>{{ order.created_at | date: format: 'date' }}</td>
+                      <td><span class="badge">{{ order.financial_status_label }}</span></td>
+                      <td><span class="badge">{{ order.fulfillment_status_label }}</span></td>
+                      <td class="account-table__num">{{ order.total_price | money_with_currency }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- else -%}
+            <p class="account__empty">{{ 'customer.account.no_orders' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </section>
+
+      <aside class="account__addresses">
+        <h2 class="account__subtitle">{{ 'customer.account.addresses' | t }}</h2>
+        {%- if customer.default_address -%}
+          <div class="account-address rte">
+            {{ customer.default_address | format_address }}
+          </div>
+        {%- endif -%}
+        <a class="btn btn--small" href="{{ routes.account_addresses_url }}">{{ 'customer.account.addresses' | t }}</a>
+      </aside>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="customer-page page-width">
+  <div class="customer-card">
+    <h1 class="customer-card__title">{{ 'customer.login.title' | t }}</h1>
+    {%- form 'customer_login', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}
+        <div class="form-errors" role="alert">
+          <p>{{ 'customer.login.error' | t | default: 'Incorrect email or password.' }}</p>
+          <ul>
+            {%- for field in form.errors -%}
+              <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      <div class="field">
+        <label class="field__label" for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+        <input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+        <input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn--full">{{ 'customer.login.submit' | t }}</button>
+      <div class="customer-card__links">
+        <a href="#recover" data-recover-toggle>{{ 'customer.login.forgot' | t }}</a>
+      </div>
+    {%- endform -%}
+
+    <div class="customer-card__recover" id="recover" hidden>
+      <h2 class="customer-card__subtitle">{{ 'customer.recover.title' | t }}</h2>
+      <p class="customer-card__text">{{ 'customer.recover.subtext' | t }}</p>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-success" role="status">{{ 'customer.recover.success' | t | default: 'We have sent you an email to reset your password.' }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="form-errors" role="alert">{{ form.errors.messages.form }}</div>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label" for="RecoverEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+        </div>
+        <button type="submit" class="btn btn--full">{{ 'customer.recover.submit' | t }}</button>
+        <div class="customer-card__links"><a href="#login" data-recover-toggle>{{ 'customer.recover.cancel' | t }}</a></div>
+      {%- endform -%}
+    </div>
+
+    <div class="customer-card__links customer-card__links--footer">
+      <span>{{ 'customer.login.no_account' | t }}</span>
+      <a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a>
+    </div>
+  </div>
+</div>

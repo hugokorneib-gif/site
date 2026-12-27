@@ -1,0 +1,12 @@
+{
+  "labels": {
+    "title": "Title",
+    "heading": "Heading",
+    "subheading": "Subheading",
+    "text": "Text",
+    "image": "Image",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "layout": "Layout"
+  }
+}

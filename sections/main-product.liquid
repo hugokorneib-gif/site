@@ -1,0 +1,435 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign media_items = product.media -%}
+{%- assign media_count = media_items | size -%}
+{%- assign bundle_2 = section.settings.bundle_2_discount | default: 15 -%}
+{%- assign bundle_3 = section.settings.bundle_3_discount | default: 25 -%}
+{%- assign rating_value = section.settings.rating_value | default: '4.9' -%}
+
+<div class="product-section" data-product-root data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="product">
+      {%- comment -%} ============ GALLERY ============ {%- endcomment -%}
+      <div class="product__media-wrapper">
+        <div class="product-gallery" data-gallery>
+          <div class="product-gallery__main">
+            <div class="product-gallery__track" data-gallery-track>
+              {%- if media_count > 0 -%}
+                {%- for media in media_items -%}
+                  <div class="product-gallery__slide" data-gallery-slide data-media-id="{{ media.id }}" data-media-index="{{ forloop.index0 }}">
+                    {%- case media.media_type -%}
+                      {%- when 'image' -%}
+                        <button type="button" class="product-gallery__zoom" data-gallery-zoom aria-label="{{ 'products.product.zoom' | t | default: 'Zoom image' }}">
+                          {{ media | image_url: width: 1400 | image_tag:
+                            loading: 'eager',
+                            fetchpriority: 'high',
+                            widths: '360, 540, 720, 900, 1100, 1300, 1400',
+                            sizes: '(min-width: 990px) 715px, 92vw',
+                            class: 'product-gallery__image',
+                            alt: media.alt | default: product.title
+                          }}
+                          <span class="product-gallery__zoom-icon" aria-hidden="true">{% render 'icon', name: 'zoom' %}</span>
+                        </button>
+                      {%- when 'video' -%}
+                        {{ media | video_tag: controls: true, autoplay: false, muted: true, playsinline: true, image_size: '1000x' }}
+                      {%- when 'external_video' -%}
+                        <div class="product-gallery__external">{{ media | external_video_tag }}</div>
+                      {%- when 'model' -%}
+                        {{ media | model_viewer_tag: image_size: '1000x', reveal: 'interaction', toggleable: true }}
+                      {%- else -%}
+                        {{ media | image_url: width: 1400 | image_tag: loading: 'lazy', class: 'product-gallery__image', alt: product.title }}
+                    {%- endcase -%}
+                  </div>
+                {%- endfor -%}
+              {%- else -%}
+                <div class="product-gallery__slide" data-gallery-slide data-media-index="0">
+                  {% render 'media-placeholder', label: 'Add product photos', tone: 'lavender', class: 'product-gallery__placeholder' %}
+                </div>
+              {%- endif -%}
+            </div>
+
+            {%- if media_count > 1 -%}
+              <button type="button" class="gallery-arrow gallery-arrow--prev" data-gallery-prev aria-label="{{ 'products.product.previous_image' | t | default: 'Previous image' }}">
+                {% render 'icon', name: 'chevron-left' %}
+              </button>
+              <button type="button" class="gallery-arrow gallery-arrow--next" data-gallery-next aria-label="{{ 'products.product.next_image' | t | default: 'Next image' }}">
+                {% render 'icon', name: 'chevron-right' %}
+              </button>
+            {%- endif -%}
+          </div>
+
+          {%- if media_count > 1 -%}
+            {%- comment -%} Three highlight tiles: media 2 to 4 {%- endcomment -%}
+            <div class="product-gallery__sub">
+              {%- for media in media_items offset: 1 limit: 3 -%}
+                {%- assign sub_index = forloop.index0 | plus: 1 -%}
+                <button type="button" class="product-gallery__sub-item" data-gallery-thumb="{{ sub_index }}" aria-label="{{ 'products.product.view_image' | t: number: sub_index | default: 'View image' }}">
+                  {%- if media.preview_image -%}
+                    {{ media.preview_image | image_url: width: 520 | image_tag:
+                      loading: 'lazy',
+                      widths: '240, 360, 520',
+                      sizes: '(min-width: 990px) 240px, 30vw',
+                      class: 'product-gallery__sub-image',
+                      alt: media.alt | default: product.title
+                    }}
+                  {%- else -%}
+                    {% render 'media-placeholder', label: '', tone: 'lavender' %}
+                  {%- endif -%}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- if media_count > 4 -%}
+            <div class="product-gallery__thumbs" data-thumb-strip>
+              <button type="button" class="thumbs-arrow thumbs-arrow--prev" data-thumb-prev aria-label="{{ 'products.product.previous_thumbnails' | t | default: 'Previous thumbnails' }}">
+                {% render 'icon', name: 'chevron-left' %}
+              </button>
+              <div class="product-gallery__thumbs-scroll" data-thumb-scroll>
+                {%- for media in media_items offset: 4 -%}
+                  {%- assign thumb_index = forloop.index0 | plus: 4 -%}
+                  <button type="button" class="product-gallery__thumb" data-gallery-thumb="{{ thumb_index }}" data-media-id="{{ media.id }}" aria-label="{{ 'products.product.view_image' | t: number: thumb_index | plus: 1 | default: 'View image' }}">
+                    {%- if media.preview_image -%}
+                      {{ media.preview_image | image_url: width: 260 | image_tag:
+                        loading: 'lazy',
+                        widths: '130, 200, 260',
+                        sizes: '110px',
+                        class: 'product-gallery__thumb-image',
+                        alt: media.alt | default: product.title
+                      }}
+                    {%- else -%}
+                      {% render 'media-placeholder', label: '', tone: 'lavender' %}
+                    {%- endif -%}
+                  </button>
+                {%- endfor -%}
+              </div>
+              <button type="button" class="thumbs-arrow thumbs-arrow--next" data-thumb-next aria-label="{{ 'products.product.next_thumbnails' | t | default: 'Next thumbnails' }}">
+                {% render 'icon', name: 'chevron-right' %}
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} ============ INFO ============ {%- endcomment -%}
+      <div class="product__info-wrapper">
+        <div class="product__info">
+          <h1 class="product__title">{{ product.title | escape }}</h1>
+
+          {%- if section.settings.show_rating -%}
+            <div class="product-rating" aria-label="{{ 'products.product.rating_aria' | t: rating: rating_value | default: 'Rated 4.9 out of 5' }}">
+              <span class="product-rating__stars" aria-hidden="true">
+                {%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}
+              </span>
+              <span class="product-rating__value">{{ rating_value | escape }}</span>
+              <span class="product-rating__count">({{ section.settings.rating_count | escape }})</span>
+            </div>
+          {%- endif -%}
+
+          <div class="product-price" data-price-wrapper>
+            <span class="product-price__current" data-price-current>{{ current_variant.price | money }}</span>
+          </div>
+
+          {%- if section.settings.show_installments -%}
+            <div class="product-installments">
+              <span class="product-installments__badge">{% render 'icon', name: 'bolt' %} {{ section.settings.installments_badge | default: 'Zero Interest' | escape }}</span>
+              <span class="product-installments__text">{{ section.settings.installments_text | escape }}</span>
+              <span class="product-installments__brand" aria-hidden="true">
+                <span class="shop-logo">shop</span>
+                {% render 'icon', name: 'help' %}
+              </span>
+            </div>
+          {%- endif -%}
+
+          {%- form 'product', product, id: 'ProductForm', class: 'product-form', novalidate: 'novalidate', data-product-form: 'true' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+            <input type="hidden" name="quantity" value="1" data-quantity-input>
+            <input type="hidden" name="properties[_bundle]" value="Buy 1" data-bundle-property>
+
+            {%- unless product.has_only_default_variant -%}
+              <div class="product-options" data-variant-options>
+                {%- for option in product.options_with_values -%}
+                  {%- assign option_index = forloop.index0 -%}
+                  {%- assign selected_value = current_variant.options[option_index] -%}
+                  <div class="product-option" data-option-index="{{ option_index }}">
+                    <div class="product-option__label">
+                      {{ option.name | escape }} - <span data-option-selected>{{ selected_value | escape }}</span>
+                    </div>
+
+                    {%- if section.settings.swatches and option.values.size <= 8 -%}
+                      <div class="product-option__values product-option__values--swatches">
+                        {%- for value in option.values -%}
+                          {%- assign input_id = 'Option-' | append: section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
+                          {%- assign swatch_image = nil -%}
+                          {%- for variant in product.variants -%}
+                            {%- if variant.options[option_index] == value and variant.featured_media != blank -%}
+                              {%- assign swatch_image = variant.featured_media.preview_image -%}
+                              {%- break -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                          <input class="visually-hidden product-option__input" type="radio" id="{{ input_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-input data-option-position="{{ option_index }}" {% if value == selected_value %}checked{% endif %}>
+                          <label class="product-option__value{% if swatch_image %} product-option__value--swatch{% endif %}" for="{{ input_id }}" title="{{ value | escape }}">
+                            {%- if swatch_image -%}
+                              {{ swatch_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '104px', class: 'product-option__swatch-img', alt: value }}
+                            {%- else -%}
+                              <span class="product-option__pill-text">{{ value | escape }}</span>
+                            {%- endif -%}
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    {%- else -%}
+                      <div class="product-option__values product-option__values--pills">
+                        {%- for value in option.values -%}
+                          {%- assign input_id = 'Option-' | append: section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0 -%}
+                          <input class="visually-hidden product-option__input" type="radio" id="{{ input_id }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-input data-option-position="{{ option_index }}" {% if value == selected_value %}checked{% endif %}>
+                          <label class="product-option__value product-option__value--pill" for="{{ input_id }}">{{ value | escape }}</label>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+
+            {%- if section.settings.show_bundles -%}
+              <div class="bundle" data-bundle>
+                <div class="bundle__title"><span>{{ section.settings.bundle_heading | default: 'BUNDLE & SAVE' | escape }}</span></div>
+                <div class="bundle__options" role="radiogroup" aria-label="{{ section.settings.bundle_heading | default: 'BUNDLE & SAVE' | escape }}">
+                  {%- for bundle in (1..3) -%}
+                    {%- if bundle == 2 and section.settings.show_bundle_2 == false -%}{%- continue -%}{%- endif -%}
+                    {%- if bundle == 3 and section.settings.show_bundle_3 == false -%}{%- continue -%}{%- endif -%}
+                    {%- assign discount = 0 -%}
+                    {%- if bundle == 2 -%}{%- assign discount = bundle_2 -%}{%- endif -%}
+                    {%- if bundle == 3 -%}{%- assign discount = bundle_3 -%}{%- endif -%}
+                    {%- assign bundle_label = 'Buy ' | append: bundle -%}
+                    {%- if discount > 0 -%}{%- assign bundle_label = bundle_label | append: ' Save ' | append: discount | append: '%' -%}{%- endif -%}
+                    {%- assign compare_price = current_variant.price | times: bundle -%}
+                    {%- assign factor = 100 | minus: discount -%}
+                    {%- assign line_price = compare_price | times: factor | plus: 50 | divided_by: 100 -%}
+                    {%- if discount == 0 -%}{%- assign line_price = current_variant.price -%}{%- endif -%}
+                    <label class="bundle-option" data-bundle-option data-bundle-qty="{{ bundle }}">
+                      {%- if bundle == 2 and section.settings.show_popular_badge -%}
+                        <span class="bundle-option__badge">{{ section.settings.popular_label | default: 'Most Popular' | escape }}</span>
+                      {%- endif -%}
+                      <input class="visually-hidden bundle-option__input" type="radio" name="bundle-choice-{{ section.id }}" value="{{ bundle }}" data-bundle-input data-discount="{{ discount }}" data-label="{{ bundle_label | escape }}" data-quantity="{{ bundle }}" {% if bundle == 1 %}checked{% endif %}>
+                      <span class="bundle-option__radio" aria-hidden="true"></span>
+                      <span class="bundle-option__label">{{ bundle_label | escape }}</span>
+                      <span class="bundle-option__prices">
+                        <span class="bundle-option__price" data-bundle-price>{{ line_price | money }}</span>
+                        <s class="bundle-option__compare" data-bundle-compare {% if discount == 0 %}hidden{% endif %}>{{ compare_price | money }}</s>
+                      </span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+
+            <div class="product-form__buttons">
+              <button type="submit" name="add" class="btn btn--full product-form__submit" data-add-to-cart {% unless current_variant.available %}disabled{% endunless %}>
+                <span data-add-to-cart-text>
+                  {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                </span>
+                <span class="product-form__spinner" aria-hidden="true">{% render 'icon', name: 'spinner' %}</span>
+              </button>
+
+              {%- if section.settings.show_dynamic_checkout -%}
+                <div class="product-form__payment" data-payment-button>
+                  {{ form | payment_button }}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endform -%}
+
+          {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+            <div class="product-payments" aria-label="{{ 'general.payment_methods' | t | default: 'Payment methods' }}">
+              {%- for type in shop.enabled_payment_types limit: 10 -%}
+                <span class="product-payments__icon">{{ type | payment_type_svg_tag: class: 'payment-icon' }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Compact add-to-cart bar for small screens {%- endcomment -%}
+  <div class="sticky-atc" data-sticky-atc aria-hidden="true">
+    <div class="sticky-atc__info">
+      <span class="sticky-atc__price" data-sticky-price>{{ current_variant.price | money }}</span>
+      <span class="sticky-atc__title">{{ product.title | escape | truncate: 42 }}</span>
+    </div>
+    <button type="button" class="btn sticky-atc__button" data-sticky-submit>
+      {%- if current_variant.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+    </button>
+  </div>
+
+  {%- comment -%} Image lightbox {%- endcomment -%}
+  <div class="lightbox" data-lightbox aria-hidden="true">
+    <div class="lightbox__overlay" data-lightbox-close></div>
+    <figure class="lightbox__content" role="dialog" aria-modal="true" aria-label="{{ product.title | escape }}">
+      <button type="button" class="lightbox__close icon-button" data-lightbox-close aria-label="{{ 'general.accessibility.close' | t | default: 'Close' }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+      <img class="lightbox__image" alt="{{ product.title | escape }}" width="1200" height="1200" data-lightbox-image>
+      <figcaption class="lightbox__caption" data-lightbox-caption>{{ product.title | escape }}</figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" data-product-json>
+    {
+      "variants": [
+        {%- for variant in product.variants -%}
+          {
+            "id": {{ variant.id }},
+            "options": {{ variant.options | json }},
+            "price": {{ variant.price }},
+            "compare_at_price": {{ variant.compare_at_price | default: 0 }},
+            "available": {{ variant.available | json }},
+            "featured_media_id": {% if variant.featured_media %}{{ variant.featured_media.id }}{% else %}null{% endif %}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ],
+      "mediaCount": {{ media_count | default: 0 }}
+    }
+  </script>
+</div>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Rating and price"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show star rating",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Rating value",
+      "default": "4.9"
+    },
+    {
+      "type": "text",
+      "id": "rating_count",
+      "label": "Review count label",
+      "default": "874 Reviews"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "label": "Show Shop Pay installment line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "installments_badge",
+      "label": "Installment badge",
+      "default": "Zero Interest"
+    },
+    {
+      "type": "text",
+      "id": "installments_text",
+      "label": "Installment text",
+      "default": "Pay over time for orders over $35.00 with"
+    },
+    {
+      "type": "header",
+      "content": "Variant picker"
+    },
+    {
+      "type": "checkbox",
+      "id": "swatches",
+      "label": "Use image swatches for variant options",
+      "info": "Each option value shows the image of the first variant that uses it. Values without an image are shown as pills.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Bundle & save"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bundles",
+      "label": "Show bundle selector",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "The bundle selector adds 2 or 3 units to the cart and displays the discounted bundle price. To charge that price at checkout, create matching automatic discounts in Shopify admin (Discounts > Amount off products) or use a bundle/discount app."
+    },
+    {
+      "type": "text",
+      "id": "bundle_heading",
+      "label": "Bundle heading",
+      "default": "BUNDLE & SAVE"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bundle_2",
+      "label": "Show 2-unit bundle",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "bundle_2_discount",
+      "label": "2-unit bundle discount",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "checkbox",
+      "id": "show_popular_badge",
+      "label": "Show ribbon on 2-unit bundle",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "popular_label",
+      "label": "Ribbon label",
+      "default": "Most Popular"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bundle_3",
+      "label": "Show 3-unit bundle",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "bundle_3_discount",
+      "label": "3-unit bundle discount",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Checkout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show dynamic checkout button (Buy it now / Shop Pay)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show accepted payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

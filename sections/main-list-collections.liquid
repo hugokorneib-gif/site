@@ -1,0 +1,42 @@
+<div class="list-collections page-width">
+  <h1 class="list-collections__title">{{ section.settings.title | default: 'Collections' | escape }}</h1>
+  {%- paginate collections by 12 -%}
+    {%- if collections.size > 0 -%}
+      <div class="collection-list">
+        {%- for collection in collections -%}
+          <a class="collection-card" href="{{ collection.url }}">
+            <div class="collection-card__media">
+              {%- if collection.featured_image -%}
+                {{ collection.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 750, 900', sizes: '(min-width: 990px) 30vw, (min-width: 750px) 45vw, 92vw', class: 'collection-card__image', alt: collection.featured_image.alt | default: collection.title }}
+              {%- else -%}
+                {%- assign tone_index = forloop.index0 | modulo: 3 -%}
+                {%- if tone_index == 0 -%}{%- assign tone = 'warm' -%}{%- elsif tone_index == 1 -%}{%- assign tone = 'sage' -%}{%- else -%}{%- assign tone = 'lavender' -%}{%- endif -%}
+                {% render 'media-placeholder', label: 'Collection image', tone: tone, class: 'collection-card__placeholder' %}
+              {%- endif -%}
+            </div>
+            <div class="collection-card__content">
+              <span class="collection-card__title">{{ collection.title | escape }}</span>
+              {% render 'icon', name: 'arrow-right-long' %}
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- else -%}
+      <div class="collection-empty">
+        <p>{{ 'collections.general.none' | t | default: 'No collections yet.' }}</p>
+      </div>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "section",
+  "class": "section-list-collections",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Collections" }
+  ]
+}
+{% endschema %}

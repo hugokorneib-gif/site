@@ -1,0 +1,136 @@
+{%- assign ratio = section.settings.aspect_ratio | default: '9 / 16' -%}
+<div class="product-media-section" data-carousel>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="product-media-section__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+  </div>
+
+  <div class="page-width product-media-carousel">
+    <button type="button" class="carousel-arrow carousel-arrow--prev" data-carousel-prev aria-label="{{ 'general.slider.previous' | t | default: 'Previous' }}">
+      {% render 'icon', name: 'chevron-left' %}
+    </button>
+
+    <div class="product-media-carousel__track" data-carousel-track style="--tile-ratio: {{ ratio }};">
+      {%- if section.settings.use_product_media and product.media.size > 0 -%}
+        {%- for media in product.media limit: 9 -%}
+          <div class="media-tile" data-carousel-item>
+            {%- if media.media_type == 'video' -%}
+              {{ media | video_tag: controls: true, playsinline: true, image_size: '800x' }}
+            {%- elsif media.media_type == 'external_video' -%}
+              {{ media | external_video_tag }}
+            {%- else -%}
+              {{ media.preview_image | image_url: width: 900 | image_tag:
+                loading: 'lazy',
+                widths: '360, 540, 720, 900',
+                sizes: '(min-width: 990px) 30vw, (min-width: 750px) 46vw, 86vw',
+                class: 'media-tile__image',
+                alt: media.alt | default: product.title
+              }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <div class="media-tile" data-carousel-item {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag:
+                loading: 'lazy',
+                widths: '360, 540, 720, 900',
+                sizes: '(min-width: 990px) 30vw, (min-width: 750px) 46vw, 86vw',
+                class: 'media-tile__image',
+                alt: block.settings.image.alt | default: block.settings.caption
+              }}
+            {%- else -%}
+              {% render 'media-placeholder', label: 'Product photo', tone: block.settings.tone, class: 'media-tile__placeholder' %}
+            {%- endif -%}
+            {%- if block.settings.caption != blank -%}
+              <p class="media-tile__caption">{{ block.settings.caption | escape | newline_to_br }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <button type="button" class="carousel-arrow carousel-arrow--next" data-carousel-next aria-label="{{ 'general.slider.next' | t | default: 'Next' }}">
+      {% render 'icon', name: 'chevron-right' %}
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product media carousel",
+  "tag": "section",
+  "class": "section-product-media",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Motion Sensor Light & Rechargeable Night Light | Smart Wireless LED Illumination"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_product_media",
+      "label": "Use this product's media",
+      "info": "When enabled and the product has media, up to 9 product photos or videos are shown instead of the blocks below.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Portrait shape",
+      "options": [
+        { "value": "9 / 16", "label": "Tall portrait (9:16)" },
+        { "value": "3 / 4", "label": "Portrait (3:4)" },
+        { "value": "1 / 1", "label": "Square" }
+      ],
+      "default": "9 / 16"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "media",
+      "name": "Media tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Placeholder color",
+          "options": [
+            { "value": "warm", "label": "Warm beige" },
+            { "value": "sand", "label": "Sand" },
+            { "value": "sage", "label": "Sage" },
+            { "value": "blush", "label": "Blush" },
+            { "value": "lavender", "label": "Lavender" },
+            { "value": "slate", "label": "Slate" }
+          ],
+          "default": "lavender"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Caption overlay (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product media carousel",
+      "blocks": [
+        { "type": "media", "settings": { "tone": "warm" } },
+        { "type": "media", "settings": { "tone": "sage" } },
+        { "type": "media", "settings": { "tone": "lavender" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

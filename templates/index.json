@@ -1,0 +1,113 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "Refresh Your Home\n& Lifestyle,\nLive Better Daily",
+        "subheading": "Curated Home & Daily Goods |\nPremium Picks for Modern Life",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/all"
+      },
+      "blocks": {
+        "badge_1": { "type": "badge", "settings": { "icon": "leaf", "text": "Eco Friendly\nMaterials" } },
+        "badge_2": { "type": "badge", "settings": { "icon": "diamond", "text": "Premium\nCraft Quality" } },
+        "badge_3": { "type": "badge", "settings": { "icon": "heart", "text": "Family Daily\nEssentials" } },
+        "badge_4": { "type": "badge", "settings": { "icon": "box", "text": "Wide Home\nProduct Range" } }
+      },
+      "block_order": ["badge_1", "badge_2", "badge_3", "badge_4"]
+    },
+    "ticker": {
+      "type": "horizontal-ticker",
+      "settings": {
+        "speed": 32,
+        "show_border": false
+      },
+      "blocks": {
+        "ticker_1": { "type": "text", "settings": { "text": "Cozy Everyday" } },
+        "ticker_2": { "type": "text", "settings": { "text": "Selected Goods" } }
+      },
+      "block_order": ["ticker_1", "ticker_2"]
+    },
+    "about": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "brand",
+        "layout": "left",
+        "valign": "top",
+        "image_ratio": "adapt",
+        "image_tone": "warm",
+        "placeholder_label": "Add a brand lifestyle image",
+        "heading": "About the Brand",
+        "text": "<p>Pure. Thoughtful. Made for everyday living.</p><p>Use this space to tell your brand story: what you make, how it is crafted, and why customers should choose you. Replace this placeholder text with your own words in the theme editor.</p><p>Quality you can trust, every single day.</p>",
+        "button_label": "Go shopping",
+        "button_link": "shopify://collections/all"
+      }
+    },
+    "collections": {
+      "type": "featured-collections",
+      "settings": {
+        "heading": "Featured Products"
+      },
+      "blocks": {
+        "coll_1": { "type": "collection", "settings": { "title": "Home & Living", "tone": "sage" } },
+        "coll_2": { "type": "collection", "settings": { "title": "Everyday Essentials", "tone": "sand" } },
+        "coll_3": { "type": "collection", "settings": { "title": "New Arrivals", "tone": "lavender" } }
+      },
+      "block_order": ["coll_1", "coll_2", "coll_3"]
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Get in Touch. We're Here to Help!",
+        "name_label": "Name",
+        "email_label": "Email",
+        "phone_label": "Phone number",
+        "comment_label": "Comment",
+        "button_label": "Send",
+        "success_message": "Thanks for getting in touch. We will reply as soon as possible."
+      }
+    },
+    "slider": {
+      "type": "image-slider",
+      "settings": {
+        "autoplay": false,
+        "autoplay_interval": 5,
+        "show_dots": false
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "tone": "sage",
+            "heading": "Comfort at Home. Style Everywhere.",
+            "subheading": "EFFORTLESS STYLE, MADE FOR EVERY DAY.",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "tone": "warm",
+            "heading": "Everyday Essentials, Thoughtfully Selected.",
+            "subheading": "SIMPLE UPGRADES FOR EVERY ROOM.",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "tone": "lavender",
+            "heading": "Make Room for What You Love.",
+            "subheading": "NEW FAVORITES, READY WHEN YOU ARE.",
+            "button_label": "SHOP NOW",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3"]
+    }
+  },
+  "order": ["hero", "ticker", "about", "collections", "contact", "slider"]
+}

@@ -1,0 +1,112 @@
+{%- form 'contact', id: 'ContactForm', class: 'contact-section' -%}
+  <div class="page-width">
+    <div class="contact-section__inner">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="contact-section__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if form.posted_successfully? -%}
+        <p class="contact-section__success" role="status">
+          {% render 'icon', name: 'check-circle' %}
+          {{ section.settings.success_message | default: 'Thanks for getting in touch. We will reply as soon as possible.' | escape }}
+        </p>
+      {%- endif -%}
+
+      {%- if form.errors -%}
+        <div class="contact-section__errors" role="alert">
+          <p>{{ 'general.contact.error' | t | default: 'Please adjust the following:' }}</p>
+          <ul>
+            {%- for field in form.errors -%}
+              <li>
+                {%- if field == 'form' -%}
+                  {{ form.errors.messages[field] }}
+                {%- else -%}
+                  {{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <div class="contact-section__fields">
+        <div class="contact-field">
+          <label class="visually-hidden" for="ContactName">{{ section.settings.name_label | default: 'Name' | escape }}</label>
+          <input id="ContactName" class="contact-field__input" type="text" name="contact[name]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" placeholder="{{ section.settings.name_label | default: 'Name' | escape }}" autocomplete="name">
+        </div>
+        <div class="contact-field">
+          <label class="visually-hidden" for="ContactEmail">{{ section.settings.email_label | default: 'Email' | escape }}</label>
+          <input id="ContactEmail" class="contact-field__input" type="email" name="contact[email]" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" placeholder="{{ section.settings.email_label | default: 'Email' | escape }}" autocomplete="email" autocapitalize="off" required>
+        </div>
+        <div class="contact-field contact-field--full">
+          <label class="visually-hidden" for="ContactPhone">{{ section.settings.phone_label | default: 'Phone number' | escape }}</label>
+          <input id="ContactPhone" class="contact-field__input" type="tel" name="contact[phone]" value="{{ form.phone }}" placeholder="{{ section.settings.phone_label | default: 'Phone number' | escape }}" autocomplete="tel">
+        </div>
+        <div class="contact-field contact-field--full">
+          <label class="visually-hidden" for="ContactComment">{{ section.settings.comment_label | default: 'Comment' | escape }}</label>
+          <textarea id="ContactComment" class="contact-field__input contact-field__textarea" name="contact[body]" rows="3" placeholder="{{ section.settings.comment_label | default: 'Comment' | escape }}">{{ form.body }}</textarea>
+        </div>
+        <div class="contact-field contact-field--full">
+          <button type="submit" class="btn btn--full contact-section__submit">{{ section.settings.button_label | default: 'Send' | escape }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endform -%}
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "section",
+  "class": "section-contact-form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in Touch. We're Here to Help!"
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name placeholder",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email placeholder",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone placeholder",
+      "default": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "comment_label",
+      "label": "Comment placeholder",
+      "default": "Comment"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for getting in touch. We will reply as soon as possible."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

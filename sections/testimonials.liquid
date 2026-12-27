@@ -1,0 +1,94 @@
+<div class="testimonials">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="testimonials__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="testimonials__grid">
+        {%- for block in section.blocks -%}
+          <figure class="testimonial-card" {{ block.shopify_attributes }}>
+            <span class="testimonial-card__quote-badge" aria-hidden="true">{% render 'icon', name: 'quote' %}</span>
+            <div class="testimonial-card__stars" aria-label="{{ 'products.product.rating_aria' | t: rating: block.settings.stars | default: 'Rated 5 out of 5' }}">
+              {%- assign star_count = block.settings.stars | default: 5 -%}
+              {%- for i in (1..5) -%}
+                {%- if i <= star_count -%}{% render 'icon', name: 'star' %}{%- endif -%}
+              {%- endfor -%}
+            </div>
+            {%- if block.settings.title != blank -%}
+              <h3 class="testimonial-card__title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.quote != blank -%}
+              <blockquote class="testimonial-card__text">{{ block.settings.quote | escape | newline_to_br }}</blockquote>
+            {%- endif -%}
+            {%- if block.settings.author != blank -%}
+              <figcaption class="testimonial-card__author">{{ block.settings.author | escape }}</figcaption>
+            {%- endif -%}
+          </figure>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section-testimonials",
+  "max_blocks": 9,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Feedback from Customers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Headline",
+          "default": "A short, benefit-led headline"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review text",
+          "default": "Replace this text with a real customer review. Focus on the problem the product solved and how it feels to use every day."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Customer name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

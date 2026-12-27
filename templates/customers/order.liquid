@@ -1,0 +1,98 @@
+<div class="customer-page page-width">
+  <div class="account">
+    <div class="account__header">
+      <div>
+        <p class="account__eyebrow"><a href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a></p>
+        <h1 class="account__title">{{ 'customer.order.title' | t: name: order.name }}</h1>
+      </div>
+      <a class="btn btn--outline btn--small" href="{{ routes.account_url }}">{{ 'customer.order.back' | t }}</a>
+    </div>
+
+    <div class="order-meta">
+      <span>{{ 'customer.order.placed_on' | t: date: order.created_at | date: format: 'date_time' }}</span>
+      <span class="badge">{{ order.financial_status_label }}</span>
+      <span class="badge">{{ order.fulfillment_status_label }}</span>
+    </div>
+
+    {%- if order.line_items.size > 0 -%}
+      <div class="table-wrap">
+        <table class="account-table order-table">
+          <thead>
+            <tr>
+              <th>{{ 'customer.order.product' | t }}</th>
+              <th>{{ 'customer.order.sku' | t }}</th>
+              <th>{{ 'customer.order.price' | t }}</th>
+              <th>{{ 'customer.order.quantity' | t }}</th>
+              <th class="account-table__num">{{ 'customer.order.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr>
+                <td>
+                  <a href="{{ line_item.product.url }}">{{ line_item.title }}</a>
+                  {%- unless line_item.product.has_only_default_variant -%}
+                    <div class="order-table__meta">{{ line_item.variant.title }}</div>
+                  {%- endunless -%}
+                  {%- if line_item.line_level_discount_allocations.size > 0 -%}
+                    <div class="order-table__meta">{{ line_item.line_level_discount_allocations | map: 'discount_application' | map: 'title' | join: ', ' }}</div>
+                  {%- endif -%}
+                </td>
+                <td>{{ line_item.sku | default: '—' }}</td>
+                <td>{{ line_item.final_price | money }}</td>
+                <td>{{ line_item.quantity }}</td>
+                <td class="account-table__num">{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">{{ 'customer.order.subtotal' | t }}</td>
+              <td class="account-table__num">{{ order.line_items_subtotal_price | money }}</td>
+            </tr>
+            {%- for discount_application in order.cart_level_discount_applications -%}
+              <tr>
+                <td colspan="4">{{ discount_application.title }} (−)</td>
+                <td class="account-table__num">−{{ discount_application.total_allocated_amount | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for shipping_method in order.shipping_methods -%}
+              <tr>
+                <td colspan="4">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td>
+                <td class="account-table__num">{{ shipping_method.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            {%- for tax_line in order.tax_lines -%}
+              <tr>
+                <td colspan="4">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</td>
+                <td class="account-table__num">{{ tax_line.price | money }}</td>
+              </tr>
+            {%- endfor -%}
+            <tr class="order-table__total">
+              <td colspan="4">{{ 'customer.order.total' | t }}</td>
+              <td class="account-table__num">{{ order.total_price | money_with_currency }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    {%- endif -%}
+
+    <div class="order-addresses">
+      <div class="order-address">
+        <h2 class="account__subtitle">{{ 'customer.order.shipping_address' | t }}</h2>
+        <div class="rte">
+          {{ order.shipping_address | format_address }}
+        </div>
+        {%- if order.shipping_methods.size > 0 -%}
+          <p class="order-address__method">{{ order.shipping_methods.first.title }}</p>
+        {%- endif -%}
+      </div>
+      <div class="order-address">
+        <h2 class="account__subtitle">{{ 'customer.order.billing_address' | t }}</h2>
+        <div class="rte">
+          {{ order.billing_address | format_address }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

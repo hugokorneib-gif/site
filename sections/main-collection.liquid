@@ -1,0 +1,112 @@
+{%- paginate collection.products by 24 -%}
+<div class="collection-page">
+  <div class="collection-page__header page-width">
+    <h1 class="collection-page__title">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="collection-page__description rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="page-width">
+    <div class="collection-toolbar">
+      {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+        <form class="collection-toolbar__filters" id="CollectionFilters" aria-label="{{ 'collections.filters.label' | t | default: 'Filter products' }}">
+          <span class="collection-toolbar__label">{{ 'collections.filters.filter' | t | default: 'Filter:' }}</span>
+          {%- for filter in collection.filters -%}
+            <details class="filter-group">
+              <summary class="filter-group__toggle">
+                <span>{{ filter.label | escape }}</span>
+                {% render 'icon', name: 'chevron-down' %}
+              </summary>
+              <div class="filter-group__panel">
+                <div class="filter-group__values">
+                  {%- for value in filter.values -%}
+                    <a class="filter-value{% if value.active %} is-active{% endif %}{% if value.count == 0 and value.active == false %} is-disabled{% endif %}" href="{{ value.url_to_add | default: '#' }}">
+                      <span class="filter-value__check" aria-hidden="true">{% render 'icon', name: 'check' %}</span>
+                      <span>{{ value.label | escape }} <span class="filter-value__count">({{ value.count }})</span></span>
+                    </a>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </details>
+          {%- endfor -%}
+        </form>
+      {%- else -%}
+        <div class="collection-toolbar__filters"></div>
+      {%- endif -%}
+
+      <div class="collection-toolbar__right">
+        <form class="collection-toolbar__sort">
+          <label class="collection-toolbar__label" for="SortBy">{{ 'collections.sorting.title' | t | default: 'Sort by:' }}</label>
+          <select id="SortBy" name="sort_by" class="collection-toolbar__select" data-sort-select>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </form>
+        <span class="collection-toolbar__count">{{ collection.products_count }} {{ 'collections.general.items' | t | default: 'products' }}</span>
+      </div>
+    </div>
+
+    {%- assign active_filters_count = 0 -%}
+    {%- for filter in collection.filters -%}
+      {%- assign active_filters_count = active_filters_count | plus: filter.active_values.size -%}
+    {%- endfor -%}
+    {%- if active_filters_count > 0 -%}
+      <div class="active-filters">
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            <a class="active-filters__chip" href="{{ value.url_to_remove | default: collection.url }}">
+              {{ value.label | escape }}
+              {% render 'icon', name: 'close' %}
+            </a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+              <a class="active-filters__chip" href="{{ filter.url_to_remove | default: collection.url }}">
+                {{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}
+                {% render 'icon', name: 'close' %}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if collection.products.size > 0 -%}
+      <div class="collection-grid" id="ProductGrid">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product, show_button: true, lazy: true %}
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- else -%}
+      <div class="collection-empty">
+        <h2>{{ 'collections.general.no_products' | t }}</h2>
+        <p>{{ 'collections.general.empty' | t }}</p>
+        {%- if collection.filters.size > 0 -%}
+          <a class="btn" href="{{ collection.url }}">{{ 'collections.filters.clear_all' | t | default: 'Clear filters' }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Show product filters",
+      "info": "Filters appear when product filters are enabled for this collection in Shopify Search & Discovery.",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

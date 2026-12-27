@@ -1,0 +1,43 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "about": {
+          "type": "about",
+          "settings": {
+            "heading": "About our store",
+            "text": "<p>Share your story, your values, and what makes your products worth choosing. This text is a placeholder you can edit in the theme editor.</p>"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Join our community",
+            "text": "<p>Be first to hear about new arrivals, exclusive offers, and helpful tips.</p>",
+            "button_label": "Sign up",
+            "success_message": "Thanks for subscribing."
+          }
+        },
+        "assistance": {
+          "type": "text",
+          "settings": {
+            "heading": "Need assistance?",
+            "text": "<p>We're ready to answer your order, shipping and product questions. Reach out to our support team for quick help.</p>"
+          }
+        },
+        "links": {
+          "type": "links",
+          "settings": {
+            "heading": "Quick links",
+            "link_list": "footer"
+          }
+        }
+      },
+      "block_order": ["about", "newsletter", "assistance", "links"]
+    }
+  },
+  "order": ["footer"]
+}

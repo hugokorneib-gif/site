@@ -1,0 +1,148 @@
+{%- assign layout = section.settings.layout | default: 'left' -%}
+{%- assign style = section.settings.style | default: 'feature' -%}
+{%- assign ratio = section.settings.image_ratio | default: 'square' -%}
+<div class="image-with-text-section">
+  <div class="page-width">
+    <div class="image-with-text image-with-text--{{ style }} image-with-text--{{ layout }} image-with-text--valign-{{ section.settings.valign | default: 'center' }}{% if section.settings.image == blank %} image-with-text--placeholder{% endif %}">
+      <div class="image-with-text__media-item">
+        <div class="image-with-text__media image-with-text__media--{{ ratio }}{% unless section.settings.image != blank %} is-placeholder{% endunless %}">
+          {%- if section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 1400 | image_tag:
+              loading: 'lazy',
+              widths: '375, 550, 750, 900, 1100, 1300, 1400',
+              sizes: '(min-width: 990px) 650px, (min-width: 750px) 48vw, 92vw',
+              class: 'image-with-text__image',
+              alt: section.settings.image.alt | default: section.settings.heading
+            }}
+          {%- else -%}
+            {% render 'media-placeholder', label: section.settings.placeholder_label, tone: section.settings.image_tone, class: 'image-with-text__placeholder' %}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="image-with-text__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="image-with-text__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="image-with-text__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="image-with-text__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a class="btn btn--sentence image-with-text__button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "section",
+  "class": "section-image-with-text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "brand", "label": "Brand story (homepage)" },
+        { "value": "feature", "label": "Product feature" }
+      ],
+      "default": "feature"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Desktop layout",
+      "options": [
+        { "value": "left", "label": "Image on the left" },
+        { "value": "right", "label": "Image on the right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "valign",
+      "label": "Text vertical alignment",
+      "options": [
+        { "value": "center", "label": "Centered" },
+        { "value": "top", "label": "Top" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "adapt", "label": "Natural (image ratio)" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "landscape", "label": "Landscape (4:3)" }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "select",
+      "id": "image_tone",
+      "label": "Placeholder color",
+      "options": [
+        { "value": "warm", "label": "Warm beige" },
+        { "value": "sand", "label": "Sand" },
+        { "value": "sage", "label": "Sage" },
+        { "value": "blush", "label": "Blush" },
+        { "value": "lavender", "label": "Lavender" },
+        { "value": "slate", "label": "Slate" }
+      ],
+      "default": "warm"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_label",
+      "label": "Placeholder label",
+      "default": "Add your image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (optional)"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Instant Motion-Activated Guidance"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Explain the first key benefit of your product here. Keep it clear and specific: what problem does it solve, and how does it make everyday life easier?</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label (optional)"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

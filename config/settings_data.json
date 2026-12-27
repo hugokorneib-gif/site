@@ -1,0 +1,22 @@
+{
+  "current": {
+    "color_accent": "#6d388b",
+    "color_accent_soft": "#bda6d0",
+    "color_announcement_text": "#ffffff",
+    "color_footer": "#6d388b",
+    "color_footer_text": "#ffffff",
+    "color_text": "#121212",
+    "color_background": "#ffffff",
+    "color_surface": "#f7f7f7",
+    "color_field": "#faf8fc",
+    "type_body_font": "poppins_n4",
+    "type_heading_font": "poppins_n7",
+    "body_scale": 1,
+    "page_width": 1400,
+    "section_spacing": 32,
+    "sticky_header": true,
+    "show_payment_icons": true,
+    "cart_drawer": true,
+    "cart_note": false
+  }
+}

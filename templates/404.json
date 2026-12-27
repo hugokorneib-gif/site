@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "Page not found",
+        "text": "The page you are looking for has been moved or no longer exists.",
+        "button_label": "Continue shopping"
+      }
+    }
+  },
+  "order": ["main"]
+}

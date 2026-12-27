@@ -1,0 +1,39 @@
+<div class="customer-page page-width">
+  <div class="customer-card">
+    <h1 class="customer-card__title">{{ 'customer.register.title' | t }}</h1>
+    {%- form 'create_customer', novalidate: 'novalidate' -%}
+      {%- if form.errors -%}
+        <div class="form-errors" role="alert">
+          <ul>
+            {%- for field in form.errors -%}
+              <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="RegisterFirstName">{{ 'customer.register.first_name' | t }}</label>
+          <input class="field__input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <label class="field__label" for="RegisterLastName">{{ 'customer.register.last_name' | t }}</label>
+          <input class="field__input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+        <input class="field__input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="RegisterPassword">{{ 'customer.register.password' | t }}</label>
+        <input class="field__input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="btn btn--full">{{ 'customer.register.submit' | t }}</button>
+    {%- endform -%}
+    <div class="customer-card__links customer-card__links--footer">
+      <span>{{ 'customer.register.has_account' | t }}</span>
+      <a href="{{ routes.account_login_url }}">{{ 'customer.register.login' | t }}</a>
+    </div>
+  </div>
+</div>
