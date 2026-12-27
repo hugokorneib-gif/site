@@ -3,10 +3,14 @@
 {%- assign ratio = section.settings.image_ratio | default: 'square' -%}
 <div class="image-with-text-section">
   <div class="page-width">
-    <div class="image-with-text image-with-text--{{ style }} image-with-text--{{ layout }} image-with-text--valign-{{ section.settings.valign | default: 'center' }}{% if section.settings.image == blank %} image-with-text--placeholder{% endif %}">
+    <div class="image-with-text image-with-text--{{ style }} image-with-text--{{ layout }} image-with-text--valign-{{ section.settings.valign | default: 'center' }}{% if section.settings.image == blank and section.settings.video_url == blank %} image-with-text--placeholder{% endif %}">
       <div class="image-with-text__media-item">
-        <div class="image-with-text__media image-with-text__media--{{ ratio }}{% unless section.settings.image != blank %} is-placeholder{% endunless %}">
-          {%- if section.settings.image != blank -%}
+        <div class="image-with-text__media image-with-text__media--{{ ratio }}{% if section.settings.image == blank and section.settings.video_url == blank %} is-placeholder{% endif %}">
+          {%- if section.settings.video_url != blank -%}
+            <video class="image-with-text__video" autoplay muted loop playsinline preload="metadata"{% if section.settings.video_poster != blank %} poster="{{ section.settings.video_poster | image_url: width: 1200 }}"{% endif %}>
+              <source src="{{ section.settings.video_url | escape }}" type="video/mp4">
+            </video>
+          {%- elsif section.settings.image != blank -%}
             {{ section.settings.image | image_url: width: 1400 | image_tag:
               loading: 'lazy',
               widths: '375, 550, 750, 900, 1100, 1300, 1400',
@@ -78,6 +82,17 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL (MP4, optional)",
+      "info": "When set, this video replaces the image and plays autoplay, muted, in a loop. Use the CDN link of a video uploaded in Content > Files."
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Video poster image (optional)"
     },
     {
       "type": "select",

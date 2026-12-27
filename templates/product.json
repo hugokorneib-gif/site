@@ -3,9 +3,9 @@
     "main": {
       "type": "main-product",
       "settings": {
-        "show_rating": true,
-        "rating_value": "4.9",
-        "rating_count": "874 Reviews",
+        "show_rating": false,
+        "rating_value": "5.0",
+        "rating_count": "Reviews",
         "show_installments": true,
         "installments_badge": "Zero Interest",
         "installments_text": "Pay over time for orders over $35.00 with",
@@ -25,7 +25,7 @@
     "media": {
       "type": "product-description-media",
       "settings": {
-        "heading": "Motion Sensor Light & Rechargeable Night Light | Smart Wireless LED Illumination 💡",
+        "heading": "",
         "use_product_media": true,
         "aspect_ratio": "9 / 16"
       },
@@ -45,11 +45,11 @@
         "style": "feature",
         "layout": "left",
         "valign": "center",
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "image_tone": "warm",
         "placeholder_label": "Add a feature image",
-        "heading": "Instant Motion-Activated Guidance 🌟",
-        "text": "<p>Tired of stumbling in the dark or fumbling for wall switches when navigating hallways, stairs, or bedrooms at night? The smart infrared motion sensor instantly illuminates your path the moment movement is detected.</p>"
+        "heading": "Your first key benefit",
+        "text": "<p>Explain the first key benefit of this product: the problem it solves and how it makes everyday life easier. Change the image, heading and text for each product.</p>"
       }
     },
     "feature_2": {
@@ -59,10 +59,10 @@
         "layout": "right",
         "valign": "center",
         "image_ratio": "square",
-        "image_tone": "slate",
+        "image_tone": "sand",
         "placeholder_label": "Add a feature image",
-        "heading": "Smart Dusk-to-Dawn Economy ⚙️",
-        "text": "<p>Frustrated by traditional night lights that stay on all day and waste electricity even when rooms are well-lit? The built-in ambient light sensor ensures the device only activates in the dark, preserving maximum energy.</p>"
+        "heading": "Your second key benefit",
+        "text": "<p>Describe what makes this product different: quality, materials, ease of use or savings. Keep each paragraph short and concrete.</p>"
       }
     },
     "feature_3": {
@@ -72,36 +72,10 @@
         "layout": "left",
         "valign": "center",
         "image_ratio": "square",
-        "image_tone": "sand",
-        "placeholder_label": "Add a feature image",
-        "heading": "Rechargeable Cordless Convenience 🛡️",
-        "text": "<p>Worried about messy wires, drilling holes, or constantly buying and throwing away disposable alkaline batteries? The powerful USB rechargeable battery and magnetic mounting deliver clean, hassle-free installation.</p>"
-      }
-    },
-    "feature_4": {
-      "type": "image-with-text",
-      "settings": {
-        "style": "feature",
-        "layout": "right",
-        "valign": "center",
-        "image_ratio": "square",
-        "image_tone": "blush",
-        "placeholder_label": "Add a feature image",
-        "heading": "Soft Anti-Glare Eye Protection ⏱️",
-        "text": "<p>Struggling with harsh, blinding overhead lights that completely disrupt your sleep cycle during late-night trips? The gentle, indirect warm LED glow provides comfortable, eye-friendly illumination without glare.</p>"
-      }
-    },
-    "feature_5": {
-      "type": "image-with-text",
-      "settings": {
-        "style": "feature",
-        "layout": "left",
-        "valign": "center",
-        "image_ratio": "square",
         "image_tone": "lavender",
         "placeholder_label": "Add a feature image",
-        "heading": "Versatile Stick-On Portability 🧳",
-        "text": "<p>Struggling to find reliable lighting for dark wardrobes, corridors, stairwells, or baby nurseries where outlets are unavailable? The lightweight, magnetic peel-and-stick build lets you place illumination anywhere.</p>",
+        "heading": "Your third key benefit",
+        "text": "<p>Finish with a benefit that reassures the buyer, then add a button if you want to send them back to the add-to-cart form.</p>",
         "button_label": "Buy Now",
         "button_link": "#ProductForm"
       }
@@ -109,7 +83,7 @@
     "testimonials": {
       "type": "testimonials",
       "settings": {
-        "heading": "Real Feedback from Customers"
+        "heading": "What our customers say"
       },
       "blocks": {
         "review_1": {
@@ -126,7 +100,7 @@
           "settings": {
             "stars": 5,
             "title": "Easy to set up and use",
-            "quote": "Describe what surprised the customer most, then add a specific detail about quality, comfort or value. Keep it close to the length of a real review.",
+            "quote": "Describe what surprised the customer most, then add a specific detail about quality, comfort or value. Keep the review short.",
             "author": "Customer name"
           }
         },
@@ -135,7 +109,7 @@
           "settings": {
             "stars": 5,
             "title": "Great value for the price",
-            "quote": "Use this card for a review that mentions results, savings or gifting. Short paragraphs of two to four lines look best in this layout.",
+            "quote": "Use this card for a review that mentions results, savings or gifting. Two to four lines look best in this layout.",
             "author": "Customer name"
           }
         }
@@ -152,33 +126,26 @@
         "faq_1": {
           "type": "question",
           "settings": {
-            "question": "Does the motion sensor work during daylight hours or in bright rooms?",
-            "answer": "<p>No. A built-in light sensor prevents the light from switching on when enough ambient light is present, which saves battery life.</p>"
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders are prepared within 1 to 2 business days. Delivery usually takes 5 to 10 business days, depending on your country.</p>"
           }
         },
         "faq_2": {
           "type": "question",
           "settings": {
-            "question": "How do I mount and recharge the light without permanent wiring?",
-            "answer": "<p>Use the magnetic adhesive base to attach it to walls or metal surfaces, then detach it whenever you need to recharge over USB.</p>"
+            "question": "Can I return my order?",
+            "answer": "<p>Yes. If you are not satisfied, contact us and we will explain how to return your item within 30 days of delivery.</p>"
           }
         },
         "faq_3": {
           "type": "question",
           "settings": {
-            "question": "Can I keep it switched on permanently if I need a constant night light?",
-            "answer": "<p>Yes, when the model offers selectable modes you can choose between AUTO motion sensing, permanent ON or OFF.</p>"
-          }
-        },
-        "faq_4": {
-          "type": "question",
-          "settings": {
-            "question": "Will the light be too bright when waking up at night?",
-            "answer": "<p>No. It uses soft, indirect warm LED lighting designed to light your path safely without dazzling your eyes.</p>"
+            "question": "How can I contact you?",
+            "answer": "<p>Use the contact page of the store or reply to your order confirmation email. We usually answer within 24 hours.</p>"
           }
         }
       },
-      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4"]
+      "block_order": ["faq_1", "faq_2", "faq_3"]
     },
     "related": {
       "type": "related-products",
@@ -188,5 +155,5 @@
       }
     }
   },
-  "order": ["main", "media", "feature_1", "feature_2", "feature_3", "feature_4", "feature_5", "testimonials", "faq", "related"]
+  "order": ["main", "media", "feature_1", "feature_2", "feature_3", "testimonials", "faq", "related"]
 }

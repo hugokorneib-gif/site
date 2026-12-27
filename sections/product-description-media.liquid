@@ -13,13 +13,29 @@
 
     <div class="product-media-carousel__track" data-carousel-track style="--tile-ratio: {{ ratio }};">
       {%- if section.settings.use_product_media and product.media.size > 0 -%}
-        {%- for media in product.media limit: 9 -%}
-          <div class="media-tile" data-carousel-item>
-            {%- if media.media_type == 'video' -%}
-              {{ media | video_tag: controls: true, playsinline: true, image_size: '800x' }}
-            {%- elsif media.media_type == 'external_video' -%}
-              {{ media | external_video_tag }}
-            {%- else -%}
+        {%- comment -%}
+          Product videos first (like an autoplay-style media carousel), then the product photos.
+          Each product automatically drives its own tiles; no per-product editing needed.
+        {%- endcomment -%}
+        {%- assign video_tiles_left = 8 -%}
+        {%- assign image_tiles_left = 8 -%}
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+            {%- if video_tiles_left > 0 -%}
+              <div class="media-tile" data-carousel-item>
+                {%- if media.media_type == 'video' -%}
+                  {{ media | video_tag: controls: true, playsinline: true, image_size: '800x' }}
+                {%- else -%}
+                  {{ media | external_video_tag }}
+                {%- endif -%}
+              </div>
+              {%- assign video_tiles_left = video_tiles_left | minus: 1 -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' and image_tiles_left > 0 -%}
+            <div class="media-tile" data-carousel-item>
               {{ media.preview_image | image_url: width: 900 | image_tag:
                 loading: 'lazy',
                 widths: '360, 540, 720, 900',
@@ -27,8 +43,9 @@
                 class: 'media-tile__image',
                 alt: media.alt | default: product.title
               }}
-            {%- endif -%}
-          </div>
+            </div>
+            {%- assign image_tiles_left = image_tiles_left | minus: 1 -%}
+          {%- endif -%}
         {%- endfor -%}
       {%- else -%}
         {%- for block in section.blocks -%}
@@ -75,7 +92,7 @@
       "type": "checkbox",
       "id": "use_product_media",
       "label": "Use this product's media",
-      "info": "When enabled and the product has media, up to 9 product photos or videos are shown instead of the blocks below.",
+      "info": "When enabled and the product has media, the product's videos are shown first, then its photos, instead of the blocks below.",
       "default": true
     },
     {
