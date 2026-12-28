@@ -62,7 +62,7 @@
         </ul>
       {%- endif -%}
       <p class="site-footer__copyright">
-        &copy; {{ year }}, {{ shop.name | link_to: routes.root_url }}
+        &copy; {{ year }}, {{ 'Lumenious' | link_to: routes.root_url }}
         <span class="site-footer__powered">{{ 'general.powered_by' | t | default: 'Powered by' }} <a href="https://www.shopify.com" target="_blank" rel="noopener noreferrer">Shopify</a></span>
       </p>
     </div>
@@ -80,7 +80,7 @@
       "type": "about",
       "name": "About",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "About our store" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "About Lumenious" },
         { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Share your story, your values, and what makes your products worth choosing.</p>" }
       ]
     },

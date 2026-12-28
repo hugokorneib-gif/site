@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Aurelia — theme scripts (vanilla JS, no dependencies)
+   Lumenious — theme scripts (vanilla JS, no dependencies)
    ========================================================================== */
 (function () {
   'use strict';

@@ -1,12 +1,12 @@
 {%- comment -%}
   Social meta tags.
 {%- endcomment -%}
-{%- assign meta_title = page_title | default: shop.name -%}
+{%- assign meta_title = page_title | default: 'Lumenious' -%}
 {%- if current_tags -%}
   {%- capture tag_join -%}{{ current_tags | join: ', ' }}{%- endcapture -%}
   {%- assign meta_title = meta_title | append: ' – ' | append: tag_join -%}
 {%- endif -%}
-<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:site_name" content="Lumenious">
 <meta property="og:url" content="{{ canonical_url }}">
 <meta property="og:title" content="{{ meta_title | escape }}">
 <meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
