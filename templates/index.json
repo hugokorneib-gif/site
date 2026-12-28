@@ -1,33 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "hero-banner",
+      "blocks": {
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "icon": "leaf",
+            "text": "Eco Friendly\nMaterials"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "icon": "diamond",
+            "text": "Premium\nCraft Quality"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "text": "Family Daily\nEssentials"
+          }
+        },
+        "badge_4": {
+          "type": "badge",
+          "settings": {
+            "icon": "box",
+            "text": "Wide Home\nProduct Range"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4"
+      ],
       "settings": {
         "image": "shopify://shop_images/08-luramart-13_284fb182-0b43-400c-acf8-b4bb78f8809f.jpg",
         "heading": "Refresh Your Home\n& Lifestyle,\nLive Better Daily",
         "subheading": "Curated Home & Daily Goods |\nPremium Picks for Modern Life",
         "button_label": "SHOP NOW",
         "button_link": "shopify://collections/all"
-      },
-      "blocks": {
-        "badge_1": { "type": "badge", "settings": { "icon": "leaf", "text": "Eco Friendly\nMaterials" } },
-        "badge_2": { "type": "badge", "settings": { "icon": "diamond", "text": "Premium\nCraft Quality" } },
-        "badge_3": { "type": "badge", "settings": { "icon": "heart", "text": "Family Daily\nEssentials" } },
-        "badge_4": { "type": "badge", "settings": { "icon": "box", "text": "Wide Home\nProduct Range" } }
-      },
-      "block_order": ["badge_1", "badge_2", "badge_3", "badge_4"]
+      }
     },
     "ticker": {
       "type": "horizontal-ticker",
+      "blocks": {
+        "ticker_1": {
+          "type": "text",
+          "settings": {
+            "text": "Cozy Everyday"
+          }
+        },
+        "ticker_2": {
+          "type": "text",
+          "settings": {
+            "text": "Selected Goods"
+          }
+        }
+      },
+      "block_order": [
+        "ticker_1",
+        "ticker_2"
+      ],
       "settings": {
         "speed": 32,
         "show_border": false
-      },
-      "blocks": {
-        "ticker_1": { "type": "text", "settings": { "text": "Cozy Everyday" } },
-        "ticker_2": { "type": "text", "settings": { "text": "Selected Goods" } }
-      },
-      "block_order": ["ticker_1", "ticker_2"]
+      }
     },
     "about": {
       "type": "image-with-text",
@@ -36,26 +87,56 @@
         "layout": "left",
         "valign": "top",
         "image": "shopify://shop_images/09-luramart-15_6d2cc6c2-0eb5-4aca-bf18-f8c659252f04.jpg",
+        "video_url": "",
         "image_ratio": "adapt",
         "image_tone": "warm",
         "placeholder_label": "Add a brand lifestyle image",
+        "eyebrow": "",
         "heading": "About the Brand",
-        "text": "<p>Welcome to Ma boutique — a small shop built on a simple idea: clever home essentials that make everyday life easier, safer and more comfortable.</p><p>We are starting with one product we truly believe in: a rechargeable motion-sensor night light that softly lights your path when you need it, and saves energy when you don't. More thoughtfully selected home picks are on the way.</p>",
+        "text": "<p>Welcome to Lumenious — a small shop built on a simple idea: clever home essentials that make everyday life easier, safer and more comfortable.</p><p>We are starting with one product we truly believe in: a rechargeable motion-sensor night light that softly lights your path when you need it, and saves energy when you don't. More thoughtfully selected home picks are on the way.</p>",
         "button_label": "Go shopping",
         "button_link": "shopify://collections/all"
       }
     },
     "collections": {
       "type": "featured-collections",
+      "blocks": {
+        "coll_1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/10-luramart-16_391687c1-9448-40aa-af58-615f6c656ca1.jpg",
+            "title": "Bedroom & Nightstand",
+            "tone": "sage"
+          }
+        },
+        "coll_2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/08-luramart-13_284fb182-0b43-400c-acf8-b4bb78f8809f.jpg",
+            "title": "Hallway & Stairs",
+            "tone": "sand"
+          }
+        },
+        "coll_3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/07-luramart-14_2d5140f6-eba5-455b-9c03-8083bb7494a6.jpg",
+            "title": "Closets & Storage",
+            "tone": "lavender"
+          }
+        }
+      },
+      "block_order": [
+        "coll_1",
+        "coll_2",
+        "coll_3"
+      ],
       "settings": {
         "heading": "Shop by Room"
-      },
-      "blocks": {
-        "coll_1": { "type": "collection", "settings": { "image": "shopify://shop_images/10-luramart-16_391687c1-9448-40aa-af58-615f6c656ca1.jpg", "title": "Bedroom & Nightstand", "tone": "sage" } },
-        "coll_2": { "type": "collection", "settings": { "image": "shopify://shop_images/08-luramart-13_284fb182-0b43-400c-acf8-b4bb78f8809f.jpg", "title": "Hallway & Stairs", "tone": "sand" } },
-        "coll_3": { "type": "collection", "settings": { "image": "shopify://shop_images/07-luramart-14_2d5140f6-eba5-455b-9c03-8083bb7494a6.jpg", "title": "Closets & Storage", "tone": "lavender" } }
-      },
-      "block_order": ["coll_1", "coll_2", "coll_3"]
+      }
     },
     "contact": {
       "type": "contact-form",
@@ -71,11 +152,6 @@
     },
     "slider": {
       "type": "image-slider",
-      "settings": {
-        "autoplay": false,
-        "autoplay_interval": 5,
-        "show_dots": false
-      },
       "blocks": {
         "slide_1": {
           "type": "slide",
@@ -111,8 +187,24 @@
           }
         }
       },
-      "block_order": ["slide_1", "slide_2", "slide_3"]
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3"
+      ],
+      "settings": {
+        "autoplay": false,
+        "autoplay_interval": 5,
+        "show_dots": false
+      }
     }
   },
-  "order": ["hero", "ticker", "about", "collections", "contact", "slider"]
+  "order": [
+    "hero",
+    "ticker",
+    "about",
+    "collections",
+    "contact",
+    "slider"
+  ]
 }
